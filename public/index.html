@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9f8">
+  <title>Velog Insights | 블로그 대시보드</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="definitions" aria-hidden="true">
+    <symbol id="ico-post" viewBox="0 0 24 24"><path d="M7 3.5h7L18.5 8v12.5H5.5v-17H7z M13 3.5V9h5.5 M8.5 13h7 M8.5 16.5h5"/></symbol>
+    <symbol id="ico-eye" viewBox="0 0 24 24"><path d="M2 12s3.7-7 10-7 10 7 10 7-3.7 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="ico-heart" viewBox="0 0 24 24"><path d="M12 20 4.2 12.4C-1.2 6.8 6.4 0 12 6.5 17.6 0 25.2 6.8 19.8 12.4z"/></symbol>
+    <symbol id="ico-comment" viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5 9.3 9.3 0 0 1-4.2-1L3 20.5l1.4-4.8a8.5 8.5 0 1 1 16.1-4.2z"/></symbol>
+    <symbol id="ico-refresh" viewBox="0 0 24 24"><path d="M20 10a8 8 0 0 0-14-4L3.5 8.5 M3.5 4v4.5H8 M4 14a8 8 0 0 0 14 4l2.5-2.5 M16 15.5h4.5V20"/></symbol>
+    <symbol id="ico-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="ico-down" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="ico-link" viewBox="0 0 24 24"><path d="M14 4h6v6 M20 4l-9 9 M10 5H5v14h14v-5"/></symbol>
+  </svg>
+  <a class="skip" href="#archive">작성글로 이동</a>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="dashboard-heading">
+        <a class="portfolio-return" href="../" aria-label="BM1201 포트폴리오 홈으로 돌아가기"><span aria-hidden="true">←</span> 포트폴리오</a>
+        <div class="brand" aria-label="Velog Insights"><span class="brand-mark" aria-hidden="true">v</span><b>Velog</b><span>Insights</span></div>
+      </div>
+      <span class="sync" id="snapshot-account" hidden></span>
+      <form class="account-form" id="account-form">
+        <div class="account-caption"><label for="account-input">벨로그 ID</label><small id="account-hint">프로필 URL도 가능</small></div>
+        <input id="account-input" placeholder="아이디 또는 프로필 URL" aria-describedby="account-hint input-error" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+        <button type="submit" class="primary" id="apply-account">조회</button>
+        <span id="input-error" class="input-error" role="status"></span>
+      </form>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-content">
+        <a class="profile-link" id="profile-link" target="_blank" rel="noopener noreferrer" hidden><span id="profile-name"></span><svg class="icon"><use href="#ico-link"/></svg></a>
+        <h1 id="page-title">블로그 대시보드</h1>
+        <p>작성한 글과 글마다 쌓인 반응을 확인하세요.</p>
+      </div>
+      <div class="art" aria-hidden="true"><div class="notebook"><i class="spine"></i><i class="ribbon"></i><span>v</span><i class="book-rule"></i></div></div>
+    </section>
+    <section class="overview" aria-labelledby="overview-title">
+      <div class="section-head"><h2 id="overview-title">통계 요약</h2>
+        <div class="sync"><span id="sync-time" role="status">불러오는 중…</span><button id="refresh" class="quiet-button" type="button"><svg class="icon"><use href="#ico-refresh"/></svg><span>새로고침</span></button></div>
+      </div>
+      <p class="alert" id="alert" role="alert" hidden></p>
+      <div class="metrics" id="metrics"></div>
+    </section>
+    <section class="trend archive" aria-labelledby="trend-title">
+      <div class="archive-header">
+        <div><h2 id="trend-title">누적 조회수 추이</h2><p id="trend-owner" class="trend-note"></p></div>
+        <label class="sort" id="trend-picker" hidden><select id="trend-series" aria-label="조회수 추이를 볼 글"></select><svg class="icon"><use href="#ico-down"/></svg></label>
+      </div>
+      <p class="empty" id="trend-status" role="status">조회 기록을 불러오고 있습니다.</p>
+      <div id="trend-data" class="trend-data" hidden>
+        <p id="trend-last" class="trend-last"></p>
+        <div id="trend-graph" hidden>
+          <div class="trend-plot" aria-hidden="true">
+            <div class="trend-axis"><span id="trend-high"></span><span id="trend-low"></span></div>
+            <svg viewBox="0 0 1000 160" preserveAspectRatio="none">
+              <path class="trend-grid" d="M0 8H1000 M0 80H1000 M0 152H1000"/>
+              <g id="trend-lines"></g>
+            </svg>
+          </div>
+          <div class="trend-dates" aria-hidden="true" id="trend-dates"></div>
+        </div>
+        <details><summary>날짜별 조회수 보기</summary><dl id="trend-values"></dl></details>
+      </div>
+    </section>
+    <section class="archive" id="archive" aria-labelledby="archive-title">
+      <div class="archive-header">
+        <div class="archive-title"><h2 id="archive-title">작성글 목록</h2><span class="count" id="post-count" hidden></span></div>
+        <div class="controls">
+          <label class="search"><svg class="icon"><use href="#ico-search"/></svg><input type="search" id="search" aria-label="글 제목 또는 태그 검색" placeholder="제목 또는 태그 검색"></label>
+          <label class="sort"><select id="sort" aria-label="작성글 정렬"><option value="publishedAt">최신순</option><option value="views">조회수순</option><option value="likes">좋아요순</option><option value="comments">댓글순</option></select><svg class="icon"><use href="#ico-down"/></svg></label>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table aria-labelledby="archive-title">
+          <thead><tr><th scope="col">게시글</th><th scope="col">작성일</th><th scope="col">조회수</th><th scope="col">좋아요</th><th scope="col">댓글</th></tr></thead>
+          <tbody id="post-list"></tbody>
+        </table>
+        <p class="empty" id="empty" role="status">작성글을 불러오고 있습니다.</p>
+      </div>
+      <div class="list-footer" id="list-footer" hidden>
+        <span id="range" aria-live="polite"></span><div class="pagination"><button id="previous" type="button">이전</button><span id="page"></span><button id="next" type="button">다음</button></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
