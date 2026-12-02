@@ -1,0 +1,94 @@
+name: Publish BM1201 Portfolio
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'public/**'
+      - 'tools/**'
+      - 'velog.mjs'
+      - '.github/workflows/velog-pages.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '0 3 * * *' # 12:00 Asia/Seoul
+
+permissions: {}
+
+concurrency:
+  group: velog-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event.repository.visibility == 'public' && github.repository == 'bm1201/career-portfolio' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Restore daily records
+        shell: bash
+        run: |
+          set -euo pipefail
+          state="$RUNNER_TEMP/velog-history"
+          if git ls-remote --exit-code --heads origin refs/heads/velog-history > /dev/null; then
+            git fetch --no-tags --depth=1 origin refs/heads/velog-history
+            git worktree add --detach "$state" FETCH_HEAD
+            test -s "$state/state.json"
+            test ! -L "$state/state.json"
+          else
+            rc=$?
+            if [[ "$rc" != 2 ]]; then exit "$rc"; fi
+            git worktree add --orphan -b velog-history "$state"
+          fi
+
+      - name: Build the portfolio and dashboard
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          state="$RUNNER_TEMP/velog-history"
+          options=(--state-dir "$state" --out-dir "$RUNNER_TEMP/velog-site" --username bm1201)
+          # Portfolio edits publish immediately using the last successful collection.
+          if [[ "$EVENT_NAME" == push && -f "$state/state.json" ]]; then
+            options+=(--offline)
+          fi
+          node tools/build-pages.mjs "${options[@]}"
+
+      - name: Save daily records
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/velog-history"
+          git add -- state.json
+          if git diff --cached --quiet; then exit 0; else rc=$?; fi
+          if [[ "$rc" != 1 ]]; then exit "$rc"; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Save daily Velog snapshot'
+          git push origin HEAD:refs/heads/velog-history
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/velog-site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
