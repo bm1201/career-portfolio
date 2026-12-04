@@ -9,6 +9,11 @@ on:
       - 'velog.mjs'
       - '.github/workflows/velog-pages.yml'
   workflow_dispatch:
+    inputs:
+      publish_saved_history:
+        description: '저장된 조회수 기록만 재배포'
+        type: boolean
+        default: false
   schedule:
     - cron: '0 3 * * *' # 12:00 Asia/Seoul
 
@@ -52,13 +57,13 @@ jobs:
       - name: Build the portfolio and dashboard
         env:
           EVENT_NAME: ${{ github.event_name }}
+          SAVED_HISTORY_ONLY: ${{ inputs.publish_saved_history }}
         shell: bash
         run: |
           set -euo pipefail
           state="$RUNNER_TEMP/velog-history"
           options=(--state-dir "$state" --out-dir "$RUNNER_TEMP/velog-site" --username bm1201)
-          # Portfolio edits publish immediately using the last successful collection.
-          if [[ "$EVENT_NAME" == push && -f "$state/state.json" ]]; then
+          if [[ "$SAVED_HISTORY_ONLY" == true || ( "$EVENT_NAME" == push && -f "$state/state.json" ) ]]; then
             options+=(--offline)
           fi
           node tools/build-pages.mjs "${options[@]}"
