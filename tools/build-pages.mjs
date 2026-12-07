@@ -63,7 +63,9 @@ async function render(state, outDir, publicDir) {
     const history = formatHistory(dashboard.username, snapshots);
     const { manifest, files } = await readPortfolio(publicDir);
     for (const [source, output] of portfolioAssets) {
-      await writeFile(path.join(staging, output), await readPublicAsset(publicDir, source));
+      const destination = path.join(staging, output);
+      await mkdir(path.dirname(destination), { recursive: true });
+      await writeFile(destination, await readPublicAsset(publicDir, source));
     }
     await writeFile(path.join(staging, 'portfolio.json'), JSON.stringify(manifest) + '\n');
     if (files.size) await mkdir(path.join(staging, 'materials'));

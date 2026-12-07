@@ -7,9 +7,11 @@ export const publicDirectory = fileURLToPath(new URL('../public/', import.meta.u
 
 export const portfolioAssets = [
   ['home.html', 'index.html', 'text/html; charset=utf-8'],
+  ['activities.html', 'activities/index.html', 'text/html; charset=utf-8'],
   ['portfolio.css', 'portfolio.css', 'text/css; charset=utf-8'],
   ['portfolio.js', 'portfolio.js', 'text/javascript; charset=utf-8'],
   ['portfolio-cover.webp', 'portfolio-cover.webp', 'image/webp'],
+  ['trylog-screen.webp', 'trylog-screen.webp', 'image/webp'],
 ];
 
 function isMaterial(name) {
@@ -51,6 +53,9 @@ export async function readPortfolio(publicDir = publicDirectory) {
   for (const project of manifest.projects) {
     if (project.file != null) include(project.file);
   }
+  const activities = manifest.activities ?? [];
+  if (!Array.isArray(activities)) throw new Error('portfolio.json의 activities는 배열이어야 합니다.');
+  for (const activity of activities) include(activity?.file);
   return { manifest, files };
 }
 

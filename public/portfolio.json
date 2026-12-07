@@ -1,5 +1,11 @@
 {
   "resume": null,
+  "activities": [
+    {
+      "title": "트라이로그",
+      "file": "materials/trylog-service.pdf"
+    }
+  ],
   "projects": [
     {
       "title": "Velog 통계 대시보드",

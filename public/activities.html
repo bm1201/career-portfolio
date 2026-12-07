@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="2026 서울 AI 디지털 배움터 청년 해커톤 출품작 트라이로그의 기획, 구현한 기능과 서비스 소개서입니다.">
+  <title>대외활동 · 트라이로그 | BM1201 Portfolio</title>
+  <link rel="stylesheet" href="../portfolio.css">
+</head>
+<body id="top">
+  <a class="skip" href="#content">본문 바로가기</a>
+  <header class="masthead">
+    <div class="shell header-inner">
+      <a class="brand" href="../" aria-label="BM1201 Portfolio 홈"><span class="brand-mark" aria-hidden="true"><i></i></span>BM1201<span class="brand-period" aria-hidden="true">.</span></a>
+      <nav aria-label="메인 메뉴">
+        <a href="../#projects">프로젝트</a>
+        <a href="./" aria-current="page">대외활동</a>
+        <a href="../#resume">이력서</a>
+        <a href="../velog/">Velog 대시보드</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell activity-page" id="content">
+    <article id="trylog" aria-labelledby="activity-title">
+      <header class="activity-intro">
+        <p class="activity-event">2026 서울 AI 디지털 배움터 청년 해커톤 · 트랙 B</p>
+        <h1 id="activity-title">트라이로그 <span lang="en">Trylog</span></h1>
+        <p class="activity-subtitle">사장님의 작은 장사 비서</p>
+        <p class="activity-lead">메뉴판에 추천 스티커를 붙이면 그 메뉴가 더 팔릴까요? 트라이로그는 사장님이 가게에서 바꾼 일을 한마디로 기록하고, 나중에 판매 데이터로 결과를 살펴볼 수 있게 만든 웹 서비스입니다.</p>
+        <div class="hero-actions">
+          <a class="button" href="../materials/trylog-service.pdf">서비스 소개서 (PDF) <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="https://github.com/NerdCat822/Seoul_Youth_AI_Hackathon#readme">GitHub README <span aria-hidden="true">↗</span></a>
+        </div>
+      </header>
+
+      <div class="activity-details">
+        <div class="activity-story">
+          <section aria-labelledby="record-title">
+            <h2 id="record-title">한마디로 남기는 기록</h2>
+            <p>사장님이 “오늘부터 2주 동안 쌀떡볶이에 추천 스티커 붙였어”라고 말하면 AI가 메뉴, 진행 기간, 결과 확인일을 정리합니다. 빠진 내용은 되묻고, 사장님이 초안을 확인하면 저장합니다.</p>
+          </section>
+          <section aria-labelledby="compare-title">
+            <h2 id="compare-title">주문 수와 비중을 함께 비교</h2>
+            <p>결과 확인일에는 가게의 POS 주문 자료에서 시도 전후 같은 길이의 기간을 비교합니다. 메뉴 주문 수와 전체 주문에서 차지하는 비중을 함께 보여 주어, 손님이 많아져 주문이 늘어난 날에도 메뉴 선택 비율이 달라졌는지 살펴볼 수 있습니다.</p>
+          </section>
+          <section class="activity-contribution" aria-labelledby="contribution-title">
+            <h2 id="contribution-title">내가 맡은 일</h2>
+            <p>Spring Boot API와 PostgreSQL을 연결해 가게별 시도 기록을 저장하고, POS 주문의 전후 비교 결과와 향후 7일 매출 전망을 조회하는 기능을 구현했습니다.</p>
+            <a class="project-action" href="https://github.com/NerdCat822/Seoul_Youth_AI_Hackathon/commit/d53a9a16ba0bd7f0fb33c4efcfe30331a6b77285">구현 커밋 보기 <span aria-hidden="true">↗</span></a>
+          </section>
+        </div>
+        <figure class="activity-figure">
+          <a href="../trylog-screen.webp" aria-label="트라이로그 전후 비교 화면 크게 보기">
+            <img src="../trylog-screen.webp" width="1440" height="1247" alt="쌀떡볶이 주문 수와 주문 비중을 시도 전후로 나란히 보여 주는 트라이로그 결과 화면">
+          </a>
+          <figcaption><strong>쌀떡볶이 추천 스티커 시연</strong> 예시 판매 자료에서 메뉴 주문은 42건에서 137건으로, 주문 비중은 6.83%에서 19.19%로 바뀌었습니다.</figcaption>
+        </figure>
+      </div>
+    </article>
+  </main>
+  <footer class="shell footer"><span>BM1201 Portfolio</span><a href="#top">맨 위로 <span aria-hidden="true">↑</span></a></footer>
+</body>
+</html>

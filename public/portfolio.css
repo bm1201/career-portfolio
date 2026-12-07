@@ -77,6 +77,30 @@ h2 { font-size: clamp(1.5rem, 2.35vw, 2rem); line-height: 1.28; letter-spacing: 
 .resource-list .arrow { margin-right: .35rem; }
 .footer { border-top: 1px solid var(--rule); justify-content: space-between; padding-block: 1.5rem; color: var(--muted); font-size: .79rem; }
 .footer a { font-size: inherit; }
+nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: #ac781d; text-underline-offset: .36em; text-decoration-thickness: 2px; }
+.activity-entry { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.3rem .25rem; border-block: 1px solid var(--rule); }
+.activity-entry small, .activity-event { color: #76551e; font-size: .82rem; line-height: 1.55; font-weight: 650; }
+.activity-entry strong { display: block; margin-top: .28rem; font-size: clamp(1.1rem, 2vw, 1.5rem); letter-spacing: -.045em; }
+.activity-entry:hover strong { text-decoration: underline; text-underline-offset: .2em; }
+.entry-arrow { margin-right: .35rem; font-size: 1.35rem; }
+.activity-intro { padding-block: clamp(2.6rem, 5vw, 5rem); border-bottom: 1px solid var(--rule); }
+.activity-intro h1 { display: flex; align-items: baseline; flex-wrap: wrap; gap: .17em; margin-top: .6rem; font-size: clamp(2.8rem, 5.5vw, 5.2rem); font-weight: 720; letter-spacing: -.075em; line-height: 1.2; }
+.activity-intro h1 span { color: #83612e; font: italic 400 .75em/1 Georgia, serif; letter-spacing: -.06em; }
+.activity-subtitle { margin-top: .55rem; font-size: clamp(1.1rem, 2vw, 1.5rem); letter-spacing: -.045em; }
+.activity-lead, .activity-story p, .activity-figure figcaption { color: var(--muted); line-height: 1.8; }
+.activity-lead { max-width: 43rem; margin-top: 1.05rem; }
+.activity-intro .hero-actions { flex-wrap: wrap; }
+.activity-details { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); align-items: start; gap: clamp(2rem, 5.5vw, 5rem); padding-block: clamp(2rem, 4.5vw, 4.5rem); }
+.activity-story { display: grid; gap: 1.8rem; }
+.activity-story h2 { font-size: clamp(1.25rem, 2vw, 1.6rem); }
+.activity-story p { margin-top: .6rem; font-size: .96rem; }
+.activity-contribution { border-top: 1px solid var(--rule); padding-top: 1.65rem; }
+.activity-contribution .project-action { margin-top: .75rem; }
+.activity-figure { margin: 0; }
+.activity-figure a { display: block; padding: clamp(.6rem, 1.5vw, 1.25rem); background: #e4ece5; border: 1px solid #d4dfd5; border-radius: 12px; cursor: zoom-in; }
+.activity-figure img { width: 100%; height: auto; display: block; border: 1px solid #d2dbd3; border-radius: 4px; }
+.activity-figure figcaption { padding: .7rem .1rem 0; font-size: .83rem; }
+.activity-figure figcaption strong { display: block; color: var(--ink); }
 @media (max-width: 760px) {
   .shell { width: calc(100% - 2.5rem); }
   .intro { grid-template-columns: 1fr 1fr; gap: 1.75rem; }
@@ -84,6 +108,7 @@ h2 { font-size: clamp(1.5rem, 2.35vw, 2rem); line-height: 1.28; letter-spacing: 
   .desktop-break { display: none; }
   .project-card.featured { grid-template-columns: .85fr 1.15fr; }
   .project-art { padding: 1.2rem; }
+  .activity-details { grid-template-columns: 1fr; }
 }
 @media (max-width: 570px) {
   .header-inner { min-height: 61px; }
@@ -108,4 +133,9 @@ h2 { font-size: clamp(1.5rem, 2.35vw, 2rem); line-height: 1.28; letter-spacing: 
   nav { gap: .6rem; }
   nav a { font-size: .75rem; }
   .brand-mark { margin-right: .4rem; }
+}
+@media (max-width: 480px) {
+  .header-inner { flex-wrap: wrap; gap: .3rem; padding-block: .7rem .4rem; }
+  nav { width: 100%; flex-wrap: wrap; justify-content: space-between; gap: .25rem .65rem; }
+  nav a { padding-block: .55rem; }
 }
