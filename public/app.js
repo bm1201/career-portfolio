@@ -143,6 +143,8 @@ function renderHistory() {
   const visible = values.slice(-14);
   const start = dates.length - visible.length;
   const measured = visible.filter(numeric);
+  const tip = byId('trend-tip');
+  tip.hidden = true;
   byId('trend-period').textContent = dates[start] + (visible.length > 1 ? ' – ' + dates.at(-1) : '');
   byId('trend-graph').hidden = !measured.length;
   byId('trend-no-comparison').hidden = measured.length > 0;
@@ -150,25 +152,43 @@ function renderHistory() {
 
   const high = Math.max(1, ...measured);
   byId('trend-high').textContent = countFormat.format(high);
-  const bars = document.createDocumentFragment();
+  const hits = document.createDocumentFragment();
+  const path = [];
   const ticks = document.createDocumentFragment();
   visible.forEach((value, i) => {
     const date = dates[start + i];
-    const column = element('div', 'trend-column');
-    column.title = date + ' · ' + (numeric(value) ? countFormat.format(value) + '회' : '비교 불가');
-    if (numeric(value)) {
-      const bar = element('div', value ? 'trend-bar' : 'trend-zero');
-      if (value) bar.style.height = (value / high * 100) + '%';
-      if (visible.length <= 7) bar.append(element('span', 'trend-bar-value', countFormat.format(value)));
-      column.append(bar);
-    } else {
-      column.append(element('span', 'trend-gap', '—'));
+    const known = numeric(value);
+    const label = known ? countFormat.format(value) + '회' : '비교 불가';
+    const x = (i + 0.5) * 100 / visible.length;
+    const y = known ? 100 - value * 100 / high : 100;
+    if (known) path.push((numeric(visible[i - 1]) ? 'L' : 'M') + x + ' ' + y);
+
+    const hit = element('button', 'trend-hit');
+    hit.type = 'button';
+    hit.setAttribute('aria-label', date + ' · ' + label);
+    const marker = element('span', known ? 'trend-point' : 'trend-gap', known ? '' : '—');
+    marker.setAttribute('aria-hidden', 'true');
+    marker.style.top = y + '%';
+    hit.append(marker);
+
+    function showTip() {
+      byId('trend-tip-date').textContent = date;
+      byId('trend-tip-value').textContent = label;
+      tip.style.setProperty('--tip-x', x + '%');
+      tip.style.top = y + '%';
+      tip.classList.toggle('below', y < 45);
+      tip.hidden = false;
     }
-    bars.append(column);
+    hit.onpointerenter = hit.onfocus = hit.onclick = showTip;
+    hit.onpointerleave = () => { if (!hit.matches(':focus-visible')) tip.hidden = true; };
+    hit.onblur = () => { tip.hidden = true; };
+    hit.onkeydown = event => { if (event.key === 'Escape') tip.hidden = true; };
+    hits.append(hit);
     const showDate = visible.length <= 7 || i === 0 || i === Math.floor(visible.length / 2) || i === visible.length - 1;
     ticks.append(element('span', '', showDate ? date.slice(5).replace('-', '.') : ''));
   });
-  byId('trend-bars').replaceChildren(bars);
+  byId('trend-line').setAttribute('d', path.join(' '));
+  byId('trend-hits').replaceChildren(hits);
   byId('trend-dates').replaceChildren(ticks);
 }
 
