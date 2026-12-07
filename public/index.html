@@ -39,8 +39,9 @@
     <section class="hero" aria-labelledby="page-title">
       <div class="hero-content">
         <a class="profile-link" id="profile-link" target="_blank" rel="noopener noreferrer" hidden><span id="profile-name"></span><svg class="icon"><use href="#ico-link"/></svg></a>
-        <h1 id="page-title">블로그 대시보드</h1>
-        <p>작성한 글과 글마다 쌓인 반응을 확인하세요.</p>
+        <h1 id="page-title">전체 누적 조회수</h1>
+        <div class="headline-total"><strong id="headline-views">—</strong><span id="headline-unit" hidden>회</span></div>
+        <p id="headline-note">조회수를 불러오는 중입니다.</p>
       </div>
       <div class="art" aria-hidden="true"><div class="notebook"><i class="spine"></i><i class="ribbon"></i><span>v</span><i class="book-rule"></i></div></div>
     </section>
@@ -53,24 +54,26 @@
     </section>
     <section class="trend archive" aria-labelledby="trend-title">
       <div class="archive-header">
-        <div><h2 id="trend-title">누적 조회수 추이</h2><p id="trend-owner" class="trend-note"></p></div>
-        <label class="sort" id="trend-picker" hidden><select id="trend-series" aria-label="조회수 추이를 볼 글"></select><svg class="icon"><use href="#ico-down"/></svg></label>
+        <div><h2 id="trend-title">일별 조회수</h2><p id="trend-owner" class="trend-note"></p></div>
+        <label class="sort" id="trend-picker" hidden><select id="trend-series" aria-label="일별 조회수를 볼 글"></select><svg class="icon"><use href="#ico-down"/></svg></label>
       </div>
       <p class="empty" id="trend-status" role="status">조회 기록을 불러오고 있습니다.</p>
       <div id="trend-data" class="trend-data" hidden>
-        <p id="trend-last" class="trend-last"></p>
-        <div id="trend-graph" hidden>
-          <div class="trend-plot" aria-hidden="true">
-            <div class="trend-axis"><span id="trend-high"></span><span id="trend-low"></span></div>
-            <svg viewBox="0 0 1000 160" preserveAspectRatio="none">
-              <path class="trend-grid" d="M0 8H1000 M0 80H1000 M0 152H1000"/>
-              <g id="trend-lines"></g>
-            </svg>
-          </div>
-          <div class="trend-dates" aria-hidden="true" id="trend-dates"></div>
+        <p class="trend-description">전날 수집 이후 늘어난 조회수입니다. 기록이 빠졌거나 이전 값과 비교하기 어려운 날은 ‘비교 불가’로 표시합니다.</p>
+        <p id="trend-period" class="trend-period"></p>
+        <div class="trend-graph" id="trend-graph" aria-hidden="true" hidden>
+          <div class="trend-axis"><span id="trend-high"></span><span>0</span></div>
+          <div class="trend-bars" id="trend-bars"></div>
+          <div class="trend-dates" id="trend-dates"></div>
         </div>
-        <details><summary>날짜별 조회수 보기</summary><dl id="trend-values"></dl></details>
+        <p id="trend-no-comparison" class="trend-no-comparison" hidden>이 기간에는 비교할 수 있는 조회 기록이 없습니다.</p>
+        <details><summary>전체 날짜별 조회수 보기</summary><dl id="trend-values"></dl></details>
       </div>
+    </section>
+    <section class="archive weekly" id="weekly" aria-labelledby="weekly-title" hidden>
+      <h2 id="weekly-title">주별 발행 글 수</h2>
+      <p id="weekly-context" class="weekly-context"></p>
+      <dl id="weekly-counts" class="weekly-counts"></dl>
     </section>
     <section class="archive" id="archive" aria-labelledby="archive-title">
       <div class="archive-header">

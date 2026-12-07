@@ -9,7 +9,6 @@ const timeFormat = new Intl.DateTimeFormat('ko-KR', {
 });
 const metricSpecs = [
   ['posts', 'ico-post', '작성글', '공개 게시글'],
-  ['views', 'ico-eye', '누적 조회수', '공개 글 조회 합계'],
   ['likes', 'ico-heart', '받은 좋아요', '공개 글 좋아요 합계'],
   ['comments', 'ico-comment', '받은 댓글', '공개 글 댓글 합계'],
 ];
@@ -91,54 +90,86 @@ function clearHistory(message) {
   byId('trend-status').textContent = message;
 }
 
-function chartPath(className, commands) {
-  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  path.setAttribute('class', className);
-  path.setAttribute('d', commands.join(' '));
-  return path;
+const kstDay = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit',
+});
+
+function dailyViewChanges(history, postId) {
+  const { dates, totals, posts } = history;
+  const published = new Map();
+  if (dashboard?.username.toLowerCase() === history.username.toLowerCase()) {
+    for (const post of dashboard.posts) {
+      if (typeof post.publishedAt !== 'string' || !/(?:Z|[+-]\d{2}:\d{2})$/i.test(post.publishedAt)) continue;
+      const timestamp = Date.parse(post.publishedAt);
+      if (Number.isFinite(timestamp)) published.set(post.id, kstDay.format(timestamp));
+    }
+  }
+  const selected = posts.find(post => post.id === postId);
+
+  return dates.map((date, i) => {
+    if (i === 0 || Date.parse(date) - Date.parse(dates[i - 1]) !== 86_400_000) return null;
+    function changeFor(post) {
+      const current = post.views[i];
+      const previous = post.views[i - 1];
+      if (!numeric(current)) return null;
+      if (numeric(previous)) return current >= previous ? current - previous : null;
+      // A dated new publication has a zero baseline only after a complete prior snapshot.
+      return numeric(totals[i - 1]) && published.get(post.id) === date && post.views.findIndex(numeric) === i
+        ? current : null;
+    }
+    if (selected) return changeFor(selected);
+    if (!numeric(totals[i]) || !numeric(totals[i - 1])) return null;
+    let change = 0;
+    for (const post of posts) {
+      if (post.views[i] === null && post.views[i - 1] === null) continue;
+      const delta = changeFor(post);
+      if (delta === null) return null;
+      change += delta;
+    }
+    return change === totals[i] - totals[i - 1] ? change : null;
+  });
 }
 
 function renderHistory() {
-  const { dates, totals, posts } = viewHistory;
-  const selectedId = byId('trend-series').value;
-  const values = selectedId ? posts.find(post => post.id === selectedId).views : totals;
-  const latest = values.findLastIndex(numeric);
-  byId('trend-last').textContent = latest < 0 ? '측정된 조회수가 없습니다.' :
-    dates[latest] + ' · ' + countFormat.format(values[latest]) + '회';
+  const { dates } = viewHistory;
+  const values = dailyViewChanges(viewHistory, byId('trend-series').value);
   const rows = document.createDocumentFragment();
   for (let i = dates.length - 1; i >= 0; i--) {
     rows.append(element('dt', '', dates[i]), element('dd', '',
-      numeric(values[i]) ? countFormat.format(values[i]) + '회' : '기록 없음'));
+      numeric(values[i]) ? countFormat.format(values[i]) + '회' : '비교 불가'));
   }
   byId('trend-values').replaceChildren(rows);
-  byId('trend-graph').hidden = latest < 0;
-  if (latest < 0) return;
 
-  let low = values[latest], high = low;
-  for (const value of values) {
-    if (numeric(value)) {
-      low = Math.min(low, value);
-      high = Math.max(high, value);
-    }
-  }
-  if (low === high) {
-    low = 0;
-    high = Math.max(1, high);
-  }
-  byId('trend-low').textContent = countFormat.format(low);
+  const visible = values.slice(-14);
+  const start = dates.length - visible.length;
+  const measured = visible.filter(numeric);
+  byId('trend-period').textContent = dates[start] + (visible.length > 1 ? ' – ' + dates.at(-1) : '');
+  byId('trend-graph').hidden = !measured.length;
+  byId('trend-no-comparison').hidden = measured.length > 0;
+  if (!measured.length) return;
+
+  const high = Math.max(1, ...measured);
   byId('trend-high').textContent = countFormat.format(high);
-  const line = [], marks = [];
-  dates.forEach((_, index) => {
-    if (!numeric(values[index])) return;
-    const x = dates.length === 1 ? 500 : index / (dates.length - 1) * 1000;
-    const y = 152 - (values[index] - low) / (high - low) * 144;
-    const point = x.toFixed(2) + ' ' + y.toFixed(2);
-    line.push((numeric(values[index - 1]) ? 'L' : 'M') + point);
-    marks.push('M' + point + 'h0');
+  const bars = document.createDocumentFragment();
+  const ticks = document.createDocumentFragment();
+  visible.forEach((value, i) => {
+    const date = dates[start + i];
+    const column = element('div', 'trend-column');
+    column.title = date + ' · ' + (numeric(value) ? countFormat.format(value) + '회' : '비교 불가');
+    if (numeric(value)) {
+      const bar = element('div', value ? 'trend-bar' : 'trend-zero');
+      if (value) bar.style.height = (value / high * 100) + '%';
+      if (visible.length <= 7) bar.append(element('span', 'trend-bar-value', countFormat.format(value)));
+      column.append(bar);
+    } else {
+      column.append(element('span', 'trend-gap', '—'));
+    }
+    bars.append(column);
+    const showDate = visible.length <= 7 || i === 0 || i === Math.floor(visible.length / 2) || i === visible.length - 1;
+    ticks.append(element('span', '', showDate ? date.slice(5).replace('-', '.') : ''));
   });
-  byId('trend-lines').replaceChildren(chartPath('trend-line', line), chartPath('trend-mark', marks));
-  byId('trend-dates').replaceChildren(element('span', '', dates[0]));
-  if (dates.length > 1) byId('trend-dates').append(element('span', '', dates.at(-1)));
+  byId('trend-bars').replaceChildren(bars);
+  byId('trend-dates').replaceChildren(ticks);
 }
 
 async function loadHistory(name) {
@@ -180,7 +211,73 @@ async function loadHistory(name) {
   }
 }
 
+function renderWeeklyPosts() {
+  byId('weekly').hidden = !dashboard;
+  if (!dashboard) return;
+  const { posts, fetchedAt } = dashboard;
+  const asOf = Date.parse(fetchedAt);
+  const list = byId('weekly-counts');
+  const context = byId('weekly-context');
+  list.replaceChildren();
+  if (!Number.isFinite(asOf)) {
+    context.textContent = '수집 시각을 확인할 수 없어 집계 주를 정할 수 없습니다.';
+    return;
+  }
+
+  const dayMs = 86_400_000;
+  const weekMs = 7 * dayMs;
+  const kstOffset = 9 * 60 * 60 * 1000;
+  const monday = new Date(asOf + kstOffset);
+  monday.setUTCHours(0, 0, 0, 0);
+  monday.setUTCDate(monday.getUTCDate() - (monday.getUTCDay() + 6) % 7);
+  const latestWeek = monday.getTime() - kstOffset;
+  const counts = [0, 0, 0, 0];
+  let missing = 0;
+  for (const post of posts) {
+    const published = Date.parse(post.publishedAt);
+    if (!Number.isFinite(published)) {
+      missing++;
+      continue;
+    }
+    if (published > asOf) continue;
+    const weeksAgo = -Math.floor((published - latestWeek) / weekMs);
+    if (weeksAgo >= 0 && weeksAgo < counts.length) counts[weeksAgo]++;
+  }
+  context.textContent = timeFormat.format(asOf) + ' KST 수집 기준 · 월요일–일요일';
+  if (!posts.length) context.textContent += ' · 공개 글 없음';
+  if (missing) context.textContent += ' · 발행일 미확인 ' + countFormat.format(missing) + '편 제외';
+  const range = new Intl.DateTimeFormat('ko-KR', { month: 'short', day: 'numeric', timeZone: 'Asia/Seoul' });
+  counts.forEach((count, index) => {
+    const start = latestWeek - index * weekMs;
+    const item = element('div');
+    item.append(element('dt', '', range.formatRange(start, start + 6 * dayMs)),
+      element('dd', '', posts.length && missing === posts.length ? '집계 불가' : countFormat.format(count) + '편'));
+    list.append(item);
+  });
+}
+
 function renderMetrics() {
+  const total = byId('headline-views');
+  const note = byId('headline-note');
+  let views = 0;
+  let measured = 0;
+  for (const post of dashboard?.posts || []) {
+    if (numeric(post.views)) {
+      measured++;
+      views += post.views;
+    }
+  }
+  const complete = dashboard && measured === dashboard.posts.length && Number.isSafeInteger(views);
+  total.textContent = complete ? countFormat.format(views) : '—';
+  byId('headline-unit').hidden = !complete;
+  if (complete) {
+    note.textContent = '공개 글 ' + countFormat.format(measured) + '개의 조회수 합계';
+  } else if (dashboard) {
+    note.textContent = '조회수 확인 가능 · ' + countFormat.format(measured) + ' / ' +
+      countFormat.format(dashboard.posts.length) + '개 글';
+  } else {
+    note.textContent = busy ? '조회수를 불러오는 중입니다.' : '조회수를 확인할 수 없습니다.';
+  }
   const cards = metricSpecs.map(([field, iconId, title, note]) => {
     const card = element('div', 'metric');
     const heading = element('div', 'metric-heading');
@@ -209,6 +306,7 @@ function renderMetrics() {
     return card;
   });
   byId('metrics').replaceChildren(...cards);
+  renderWeeklyPosts();
 }
 
 function postRow(post) {
@@ -312,6 +410,7 @@ async function loadAccount(name) {
       currentPage = 1;
     }
     dashboard = data;
+    if (viewHistory) renderHistory();
     const profile = byId('profile-link');
     profile.href = velogLink(data.profileUrl, name) || 'https://velog.io/@' + encodeURIComponent(name);
     profile.hidden = false;

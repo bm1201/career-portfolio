@@ -3,7 +3,7 @@
   "projects": [
     {
       "title": "Velog 통계 대시보드",
-      "description": "공개 글의 조회수와 반응을 모아 보는 대시보드입니다. 날짜별로 기록한 조회수를 바탕으로 전체 블로그와 개별 글의 변화를 살펴볼 수 있습니다.",
+      "description": "공개 글의 누적 조회수와 일별 증가분을 확인하고, 주마다 몇 편의 글을 발행했는지 살펴볼 수 있습니다.",
       "tags": ["JavaScript", "Node.js", "GitHub Actions"],
       "url": "./velog/"
     }
