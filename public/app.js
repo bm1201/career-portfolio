@@ -84,6 +84,7 @@ function formatDate(value, formatter) {
 
 function clearHistory(message) {
   viewHistory = null;
+  byId('daily-views').textContent = '—';
   byId('trend-picker').hidden = true;
   byId('trend-data').hidden = true;
   byId('trend-status').hidden = false;
@@ -132,7 +133,15 @@ function dailyViewChanges(history, postId) {
 
 function renderHistory() {
   const { dates } = viewHistory;
-  const values = dailyViewChanges(viewHistory, byId('trend-series').value);
+  const totals = dailyViewChanges(viewHistory);
+  const fetchedAt = Date.parse(dashboard?.fetchedAt);
+  const sameAccount = dashboard?.username.toLowerCase() === viewHistory.username.toLowerCase();
+  const dayIndex = sameAccount && Number.isFinite(fetchedAt) ? dates.indexOf(kstDay.format(fetchedAt)) : -1;
+  const daily = totals[dayIndex];
+  byId('daily-views').textContent = numeric(daily) ? countFormat.format(daily) + '회' : '—';
+
+  const postId = byId('trend-series').value;
+  const values = postId ? dailyViewChanges(viewHistory, postId) : totals;
   const rows = document.createDocumentFragment();
   for (let i = dates.length - 1; i >= 0; i--) {
     rows.append(element('dt', '', dates[i]), element('dd', '',
@@ -278,26 +287,9 @@ function renderWeeklyPosts() {
 
 function renderMetrics() {
   const total = byId('headline-views');
-  const note = byId('headline-note');
-  let views = 0;
-  let measured = 0;
-  for (const post of dashboard?.posts || []) {
-    if (numeric(post.views)) {
-      measured++;
-      views += post.views;
-    }
-  }
-  const complete = dashboard && measured === dashboard.posts.length && Number.isSafeInteger(views);
-  total.textContent = complete ? countFormat.format(views) : '—';
-  byId('headline-unit').hidden = !complete;
-  if (complete) {
-    note.textContent = '공개 글 ' + countFormat.format(measured) + '개의 조회수 합계';
-  } else if (dashboard) {
-    note.textContent = '조회수 확인 가능 · ' + countFormat.format(measured) + ' / ' +
-      countFormat.format(dashboard.posts.length) + '개 글';
-  } else {
-    note.textContent = busy ? '조회수를 불러오는 중입니다.' : '조회수를 확인할 수 없습니다.';
-  }
+  const views = dashboard?.posts.every(post => numeric(post.views))
+    ? dashboard.posts.reduce((sum, post) => sum + post.views, 0) : null;
+  total.textContent = numeric(views) ? countFormat.format(views) + '회' : '—';
   const cards = metricSpecs.map(([field, iconId, title, note]) => {
     const card = element('div', 'metric');
     const heading = element('div', 'metric-heading');

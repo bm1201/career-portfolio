@@ -36,14 +36,15 @@
     </div>
   </header>
   <main class="container">
-    <section class="hero" aria-labelledby="page-title">
-      <div class="hero-content">
-        <a class="profile-link" id="profile-link" target="_blank" rel="noopener noreferrer" hidden><span id="profile-name"></span><svg class="icon"><use href="#ico-link"/></svg></a>
-        <h1 id="page-title">전체 누적 조회수</h1>
-        <div class="headline-total"><strong id="headline-views">—</strong><span id="headline-unit" hidden>회</span></div>
-        <p id="headline-note">조회수를 불러오는 중입니다.</p>
+    <section class="view-summary" aria-labelledby="page-title">
+      <div class="view-heading">
+        <h1 id="page-title">Velog 대시보드</h1>
+        <a class="profile-link" id="profile-link" target="_blank" rel="noopener noreferrer" hidden><span id="profile-name"></span><svg class="icon" aria-hidden="true"><use href="#ico-link"/></svg></a>
       </div>
-      <div class="art" aria-hidden="true"><div class="notebook"><i class="spine"></i><i class="ribbon"></i><span>v</span><i class="book-rule"></i></div></div>
+      <dl class="view-counts">
+        <div><dt>누적 조회수</dt><dd id="headline-views">—</dd></div>
+        <div><dt>일별 조회수</dt><dd id="daily-views">—</dd></div>
+      </dl>
     </section>
     <section class="overview" aria-labelledby="overview-title">
       <div class="section-head"><h2 id="overview-title">통계 요약</h2>
