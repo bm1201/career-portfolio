@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf9f6">
-  <meta name="description" content="BM1201의 개발 프로젝트, 대외활동, 이력서와 기술 기록을 모은 포트폴리오입니다.">
-  <title>BM1201 Portfolio</title>
+  <meta name="description" content="풀스택 개발자 박병민의 경력과 프로젝트입니다. Java·Spring Boot와 React를 활용한 서비스 개발부터 AWS·NCP 배포와 운영까지 소개합니다.">
+  <title>박병민 · 풀스택 개발자 | BM1201 Portfolio</title>
   <link rel="stylesheet" href="./portfolio.css">
   <script type="module" src="./portfolio.js"></script>
 </head>
@@ -15,6 +15,7 @@
     <div class="shell header-inner">
       <a class="brand" href="#top" aria-label="BM1201 Portfolio 홈"><span class="brand-mark" aria-hidden="true"><i></i></span>BM1201<span class="brand-period" aria-hidden="true">.</span></a>
       <nav aria-label="메인 메뉴">
+        <a href="#career">경력</a>
         <a href="#projects">프로젝트</a>
         <a href="./activities/">대외활동</a>
         <a href="#resume">이력서</a>
@@ -25,18 +26,58 @@
 
   <main class="shell" id="content">
     <section class="intro" aria-labelledby="portfolio-title">
-      <h1 id="portfolio-title" lang="en">Portfolio</h1>
-      <div class="hero-actions">
-        <a class="button" href="#projects">프로젝트 보기 <span aria-hidden="true">↓</span></a>
+      <div>
+        <h1 id="portfolio-title" lang="en">Portfolio</h1>
         <div class="profile-links">
           <a class="text-link" href="https://github.com/bm1201">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
           <a class="text-link" href="https://velog.io/@bm1201">Velog <span class="arrow" aria-hidden="true">↗</span></a>
         </div>
       </div>
+      <div class="intro-bio">
+        <h2>박병민 <span>풀스택 개발자</span></h2>
+        <p>React로 화면을 만들고 Java와 Spring Boot로 API를 개발합니다. AWS와 NCP에 서비스를 배포하고, 운영 중 발견한 성능 문제를 해결합니다.</p>
+        <div class="hero-actions">
+          <a class="button" href="./viewer.html?doc=resume">이력서 보기 <span aria-hidden="true">→</span></a>
+          <a class="button secondary" href="./viewer.html?doc=portfolio">포트폴리오 보기 <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="career" aria-labelledby="career-title">
+      <div class="section-heading"><h2 id="career-title">경력</h2></div>
+      <div class="career-list">
+        <article>
+          <header>
+            <h3>나이스지니데이타㈜</h3>
+            <span>2024.11 – 재직 중</span>
+          </header>
+          <p class="role">인프라운영실 · 풀스택 개발</p>
+          <p>외식·의료·광고 서비스를 개발하고 운영합니다. ‘The 외식 나침반’에서는 지역별 메뉴 통계를 미리 집계해 시도·시군구 단위로 조회 범위를 넓히면서도 현황판 조회 시간을 <strong>1초 이하</strong>로 유지했습니다.</p>
+          <div class="case-links">
+            <a href="./viewer.html?doc=portfolio#page=5">외식업 현황판 성능 개선</a>
+            <a href="./viewer.html?doc=portfolio#page=6">공통 코드 동기화</a>
+          </div>
+        </article>
+        <article>
+          <header>
+            <h3>네이버시스템㈜</h3>
+            <span>2022.01 – 2024.11</span>
+          </header>
+          <p class="role">스마트페이먼트팀 · 기술개발팀 · SI 개발</p>
+          <p>자율주행 버스 관제와 교통정보, 고속도로 정산 시스템을 개발했습니다. 안양시 자율주행 사업에서 웹 API 개발 업무의 <strong>약 70%</strong>를 맡았고, 영천 ITS에서는 <strong>6명</strong>의 프론트엔드 팀을 이끌었습니다.</p>
+          <div class="case-links">
+            <a href="./viewer.html?doc=portfolio#page=9">자율주행 버스 관제</a>
+            <a href="./viewer.html?doc=portfolio#page=11">영천 ITS 개발과 배포</a>
+          </div>
+        </article>
+      </div>
     </section>
 
     <section class="section-block" id="projects" aria-labelledby="project-title">
-      <div class="section-heading"><h2 id="project-title">프로젝트</h2></div>
+      <div class="section-heading">
+        <h2 id="project-title">프로젝트</h2>
+        <a class="text-link" href="./viewer.html?doc=portfolio#page=2">전체 프로젝트 보기 <span aria-hidden="true">→</span></a>
+      </div>
       <div id="project-list" class="project-list"></div>
       <template id="velog-art">
         <div class="project-art" aria-hidden="true">
@@ -62,15 +103,21 @@
     <section class="section-block" aria-labelledby="activities-title">
       <div class="section-heading"><h2 id="activities-title">대외활동</h2></div>
       <a class="activity-entry" href="./activities/#trylog">
-        <span><small>2026 서울 AI 디지털 배움터 청년 해커톤 · 트랙 B</small><strong>트라이로그 · 사장님의 작은 장사 비서</strong></span>
+        <span><small>2026.11.21 · 서울 AI 디지털 배움터 청년 해커톤 · 트랙 B</small><strong>트라이로그 · 사장님의 작은 장사 비서</strong></span>
         <span class="entry-arrow" aria-hidden="true">→</span>
       </a>
     </section>
 
     <section class="section-block resources" id="resume" aria-labelledby="resources-title">
       <div class="section-heading"><h2 id="resources-title">이력서 및 자료</h2></div>
+      <dl class="credentials">
+        <div><dt>학력</dt><dd>한성대학교 컴퓨터공학과 졸업 · 빅데이터·웹공학 트랙</dd></div>
+        <div><dt>자격</dt><dd>정보처리기사 · SQL 개발자(SQLD) · 데이터아키텍처 준전문가(DAsP)</dd></div>
+      </dl>
       <ul class="resource-list" id="resources">
-        <li><a href="https://github.com/bm1201"><span class="resource-icon" aria-hidden="true">&lt;/&gt;</span><span class="resource-label">GitHub 프로필</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+        <li><a href="./viewer.html?doc=resume"><span class="resource-label">박병민 이력서</span><small>5쪽</small><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="./viewer.html?doc=portfolio"><span class="resource-label">개발 포트폴리오</span><small>14쪽</small><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="https://github.com/bm1201/Library-Archive"><span class="resource-icon" aria-hidden="true">&lt;/&gt;</span><span class="resource-label">직접 개발한 라이브러리 · GitHub</span><span class="arrow" aria-hidden="true">↗</span></a></li>
         <li><a href="https://velog.io/@bm1201"><span class="resource-icon resource-v" aria-hidden="true">v</span><span class="resource-label">Velog 기술 기록</span><span class="arrow" aria-hidden="true">↗</span></a></li>
       </ul>
     </section>

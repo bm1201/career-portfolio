@@ -12,7 +12,22 @@ export const portfolioAssets = [
   ['portfolio.js', 'portfolio.js', 'text/javascript; charset=utf-8'],
   ['portfolio-cover.webp', 'portfolio-cover.webp', 'image/webp'],
   ['trylog-screen.webp', 'trylog-screen.webp', 'image/webp'],
+  ['viewer.html', 'viewer.html', 'text/html; charset=utf-8'],
+  ['viewer.css', 'viewer.css', 'text/css; charset=utf-8'],
+  ['viewer.js', 'viewer.js', 'text/javascript; charset=utf-8'],
+  ['projects/traffic.webp', 'projects/traffic.webp', 'image/webp'],
+  ['projects/aws.webp', 'projects/aws.webp', 'image/webp'],
 ];
+
+for (const [document, pageCount] of [['resume', 5], ['portfolio', 14]]) {
+  const directory = `documents/${document}`;
+  const metadata = `${directory}/pages.json`;
+  portfolioAssets.push([metadata, metadata, 'application/json; charset=utf-8']);
+  for (let page = 1; page <= pageCount; page++) {
+    const image = `${directory}/${page}.webp`;
+    portfolioAssets.push([image, image, 'image/webp']);
+  }
+}
 
 function isMaterial(name) {
   if (typeof name !== 'string' || !name.startsWith('materials/')) return false;

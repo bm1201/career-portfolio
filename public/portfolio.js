@@ -48,6 +48,14 @@ function projectCard(project) {
   if (dashboard) {
     card.classList.add('featured');
     card.append(document.getElementById('velog-art').content.cloneNode(true));
+  } else if (['aws', 'traffic'].includes(project.image)) {
+    const preview = node('div', 'project-preview ' + project.image);
+    const image = node('img');
+    image.src = './projects/' + project.image + '.webp';
+    image.alt = project.alt || '';
+    image.loading = 'lazy';
+    preview.append(image);
+    card.append(preview);
   }
   const copy = node('div', 'project-copy');
   copy.append(node('h3', '', project.title));
@@ -61,7 +69,7 @@ function projectCard(project) {
     if (tags.childElementCount) copy.append(tags);
   }
   if (url) {
-    const link = node('a', 'project-action', dashboard ? '대시보드 열기' : '프로젝트 열기');
+    const link = node('a', 'project-action', dashboard ? '대시보드 열기' : '프로젝트 보기');
     link.href = url.href;
     link.setAttribute('aria-label', project.title + ' 열기');
     const arrow = node('span', '', '→');
