@@ -106,4 +106,7 @@ async function loadPortfolio() {
   }
 }
 
-loadPortfolio();
+loadPortfolio().then(() => {
+  // The project cards can shift the sections below them after the browser follows a fragment.
+  document.querySelector('#activities:target, #resume:target')?.scrollIntoView({ behavior: 'instant' });
+});

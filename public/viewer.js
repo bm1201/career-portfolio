@@ -41,8 +41,6 @@ function showPage() {
   picker.value = String(currentPage);
   byId('previous').disabled = currentPage === 1;
   byId('next').disabled = currentPage === pages.length;
-  byId('chapter').textContent = page.title;
-  byId('summary').textContent = page.summary;
   document.title = page.title + ' | 박병민 ' + byId(kind).textContent;
   const image = new Image();
   image.alt = page.title + ' · ' + currentPage + '쪽';

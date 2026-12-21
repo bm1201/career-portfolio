@@ -21,9 +21,6 @@ select { padding-inline: .75rem; min-width: 0; width: min(24rem, 45vw); font-siz
 #sheet img { display: block; width: 100%; height: auto; pointer-events: none; user-select: none; -webkit-touch-callout: none; }
 #sheet a { position: absolute; }
 #sheet a:hover, #sheet a:focus-visible { outline: 2px solid #225abc; outline-offset: 1px; background: #2465ef0c; border-radius: 2px; }
-.reader-caption { max-width: 55rem; margin: 1.5rem auto 0; padding-bottom: 2rem; }
-.reader-caption h1 { font-size: 1.15rem; letter-spacing: -.04em; }
-.reader-caption p { font-size: .94rem; color: #54534e; letter-spacing: -.02em; line-height: 1.7; margin-top: .5rem; }
 @media (max-width: 640px) {
   .reader-width { width: calc(100% - 1.5rem); }
   .reader-header { min-height: 50px; }
@@ -33,5 +30,4 @@ select { padding-inline: .75rem; min-width: 0; width: min(24rem, 45vw); font-siz
   .zoom { margin-left: auto; }
   #viewport { max-height: calc(100dvh - 11rem); }
   #sheet { width: calc(100% * var(--scale, 1)); }
-  .reader-caption { margin: 1.2rem .25rem 0; }
 }

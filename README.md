@@ -1,6 +1,6 @@
 # BM1201 Portfolio
 
-풀스택 개발자 박병민의 경력과 프로젝트, 대외활동, 기술 기록을 소개합니다. [홈](https://bm1201.github.io/career-portfolio/) · [이력서](https://bm1201.github.io/career-portfolio/viewer.html?doc=resume) · [개발 포트폴리오](https://bm1201.github.io/career-portfolio/viewer.html?doc=portfolio) · [대외활동](https://bm1201.github.io/career-portfolio/activities/) · [Velog 대시보드](https://bm1201.github.io/career-portfolio/velog/)
+풀스택 개발자 박병민의 경력과 프로젝트, 대외활동, 기술 기록을 소개합니다. [홈](https://bm1201.github.io/career-portfolio/) · [이력서](https://bm1201.github.io/career-portfolio/viewer.html?doc=resume) · [개발 포트폴리오](https://bm1201.github.io/career-portfolio/viewer.html?doc=portfolio) · [대외활동](https://bm1201.github.io/career-portfolio/#activities) · [Velog 대시보드](https://bm1201.github.io/career-portfolio/velog/)
 
 ## 자료 등록
 
