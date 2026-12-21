@@ -18,7 +18,8 @@
       <a class="brand" href="#top" aria-label="BM1201 Portfolio 홈"><span class="brand-mark" aria-hidden="true"><i></i></span>BM1201<span class="brand-period" aria-hidden="true">.</span></a>
       <nav aria-label="메인 메뉴">
         <a href="#career">경력</a>
-        <a href="#projects">프로젝트</a>
+        <a href="#projects">업무 프로젝트</a>
+        <a href="#personal-projects">개인 프로젝트</a>
         <a href="#activities">대외활동</a>
         <a href="#resume">이력서</a>
         <a href="./velog/">Velog 대시보드</a>
@@ -77,10 +78,75 @@
 
     <section class="section-block" id="projects" aria-labelledby="project-title">
       <div class="section-heading">
-        <h2 id="project-title">프로젝트</h2>
-        <a class="text-link" href="./viewer.html?doc=portfolio#page=2">전체 프로젝트 보기 <span aria-hidden="true">→</span></a>
+        <h2 id="project-title">업무 프로젝트</h2>
+        <a class="text-link" href="./viewer.html?doc=portfolio#page=2">업무 프로젝트 더 보기 <span aria-hidden="true">→</span></a>
       </div>
       <div id="project-list" class="project-list"></div>
+      <p class="load-message" id="project-status" role="status">프로젝트를 불러오는 중입니다.</p>
+    </section>
+
+    <section class="section-block" id="personal-projects" aria-labelledby="personal-title">
+      <div class="section-heading"><h2 id="personal-title">개인 프로젝트</h2></div>
+      <div id="personal-list" class="project-list"></div>
+      <p class="load-message" id="personal-status" role="status">개인 프로젝트를 불러오는 중입니다.</p>
+      <noscript>
+        <p><a href="https://investment-desk.bm941201.chatgpt.site/">투자관리 대시보드 열기 ↗</a></p>
+        <p><a href="https://statup.bm941201.chatgpt.site/#dashboard">운동 다이어리 열기 ↗</a></p>
+        <p><a href="./velog/">Velog 통계 대시보드 열기 →</a></p>
+      </noscript>
+      <template id="investment-art">
+        <div class="project-art investment-art" aria-hidden="true">
+          <div class="preview-window">
+            <div class="preview-bar"><i></i><i></i><i></i></div>
+            <div class="preview-body">
+              <div class="preview-name">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none">
+                  <rect width="24" height="24" rx="6" fill="currentColor"/>
+                  <path d="M6.5 18v-6M12 18V8m5.5 10V5" stroke="white" stroke-width="3"/>
+                </svg>나만의 자산 노트
+              </div>
+              <div class="asset-charts">
+                <div class="preview-chart"><span>자산 구성</span><div class="asset-ring"></div></div>
+                <div class="preview-chart">
+                  <span>월별 순자산</span>
+                  <svg viewBox="0 0 162 66" preserveAspectRatio="none">
+                    <path d="M0 10H162M0 34H162M0 58H162" stroke="#ebe8f5"/>
+                    <path d="M7 58V46m21 12V32m21 26V39m21 19V27m21 31V21m21 37V26m21 32V14" stroke="#c3b6f5" stroke-width="13"/>
+                    <path d="M154 58V5" stroke="currentColor" stroke-width="13"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="research-line">
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="10" cy="10" r="8"/><path d="M10 5v5l3 2"/>
+                </svg>투자 리서치 <span>정기 업데이트</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </template>
+      <template id="statup-art">
+        <div class="project-art statup-art" aria-hidden="true">
+          <div class="preview-window">
+            <div class="preview-bar"><i></i><i></i><i></i></div>
+            <div class="preview-body">
+              <div class="preview-name">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none">
+                  <rect width="24" height="24" rx="6" fill="currentColor"/>
+                  <path d="M4 12h4l2-6 4 12 2-6h4" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+                </svg>StatUp
+              </div>
+              <div class="preview-chart">
+                <span>주간 운동 기록</span>
+                <div class="training-week">
+                  <span class="trained">월</span><span>화</span><span class="trained">수</span>
+                  <span>목</span><span class="trained">금</span><span class="trained">토</span><span>일</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </template>
       <template id="velog-art">
         <div class="project-art" aria-hidden="true">
           <div class="preview-window">
@@ -98,8 +164,6 @@
           </div>
         </div>
       </template>
-      <p class="load-message" id="project-status" role="status">프로젝트를 불러오는 중입니다.</p>
-      <noscript><p><a href="./velog/">Velog 통계 대시보드 열기 →</a></p></noscript>
     </section>
 
     <section class="section-block" id="activities" aria-labelledby="activities-title">

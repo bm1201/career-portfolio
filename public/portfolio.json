@@ -24,10 +24,48 @@
       "url": "./viewer.html?doc=portfolio#page=12"
     },
     {
+      "category": "personal",
+      "title": "투자관리 대시보드 · 나만의 자산 노트",
+      "description": "주식, 예적금, 연금, 부동산과 대출 내역을 계정별로 저장해 월별 자산 구성과 순자산 변화를 비교할 수 있게 만들었습니다. 매매 기록으로 보유 수량과 평균 매입단가를 계산하고, 예상 배당금과 실제 수령액을 구분해 보여줍니다.",
+      "tags": ["React", "공공데이터 API", "ChatGPT 예약 작업"],
+      "image": "investment",
+      "url": "https://investment-desk.bm941201.chatgpt.site/",
+      "action": "대시보드 열기",
+      "login": "ChatGPT 로그인 필요",
+      "features": [
+        {
+          "title": "부동산 공공데이터 연동",
+          "description": "국토교통부 실거래가 API로 아파트, 오피스텔, 주택, 토지의 매매 내역을 조회합니다. 사용자가 위치와 면적을 확인해 거래를 선택하면 매입가와 비교해 평가차익을 계산합니다."
+        },
+        {
+          "title": "시세·환율 자동 갱신",
+          "description": "대시보드를 열면 달러로 거래되는 종목의 주가와 배당 정보, 원·달러 환율을 불러오고 5분마다 갱신합니다. 조회에 실패하면 마지막으로 확인한 값과 기준일을 유지합니다."
+        },
+        {
+          "title": "투자 리서치 자동화",
+          "description": "ChatGPT 예약 작업으로 종목별 실적과 공시, 주요 뉴스를 정리한 리서치를 자동으로 갱신합니다. 대시보드에서 체크리스트와 판단 근거를 검색하고 후속 확인 사항과 원본 엑셀을 볼 수 있습니다."
+        }
+      ],
+      "plan": "사용자별로 관심 종목을 등록하면 종목별 리서치를 생성하고 정기 업데이트까지 자동으로 예약할 수 있도록 확장할 예정입니다."
+    },
+    {
+      "category": "personal",
+      "title": "운동 다이어리 · StatUp",
+      "description": "다섯 가지 운동을 기록하고 주간 통계로 운동 패턴을 확인할 수 있게 만들었습니다. 주짓수 수련일지와 사진을 계정별로 보관해 휴대폰에서 작성한 기록을 PC에서도 이어서 볼 수 있습니다.",
+      "tags": ["React", "Vite", "vinext"],
+      "image": "statup",
+      "url": "https://statup.bm941201.chatgpt.site/#dashboard",
+      "action": "운동 다이어리 열기",
+      "login": "ChatGPT 로그인 필요"
+    },
+    {
+      "category": "personal",
       "title": "Velog 통계 대시보드",
       "description": "공개 글의 누적 조회수와 일별 증가분을 확인하고, 주마다 몇 편의 글을 발행했는지 살펴볼 수 있습니다.",
       "tags": ["JavaScript", "Node.js", "GitHub Actions"],
-      "url": "./velog/"
+      "image": "velog",
+      "url": "./velog/",
+      "action": "대시보드 열기"
     }
   ]
 }

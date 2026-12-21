@@ -1,5 +1,7 @@
 const list = document.getElementById('project-list');
 const status = document.getElementById('project-status');
+const personalList = document.getElementById('personal-list');
+const personalStatus = document.getElementById('personal-status');
 const resources = document.getElementById('resources');
 
 function node(tag, className, text) {
@@ -44,10 +46,9 @@ function pdfResource(title, href) {
 function projectCard(project) {
   const card = node('article', 'project-card');
   const url = projectUrl(project.url);
-  const dashboard = url?.href === new URL('./velog/', document.baseURI).href;
-  if (dashboard) {
-    card.classList.add('featured');
-    card.append(document.getElementById('velog-art').content.cloneNode(true));
+  if (['investment', 'statup', 'velog'].includes(project.image)) {
+    const template = document.getElementById(project.image + '-art');
+    if (template) card.append(template.content.cloneNode(true));
   } else if (['aws', 'traffic'].includes(project.image)) {
     const preview = node('div', 'project-preview ' + project.image);
     const image = node('img');
@@ -69,15 +70,39 @@ function projectCard(project) {
     if (tags.childElementCount) copy.append(tags);
   }
   if (url) {
-    const link = node('a', 'project-action', dashboard ? '대시보드 열기' : '프로젝트 보기');
+    const actions = node('div', 'project-actions');
+    const link = node('a', 'project-action', project.action || '프로젝트 보기');
     link.href = url.href;
-    link.setAttribute('aria-label', project.title + ' 열기');
-    const arrow = node('span', '', '→');
+    const external = url.origin !== location.origin;
+    if (external) {
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+    }
+    link.setAttribute('aria-label', project.title + ' ' + link.textContent + (external ? ' (새 탭)' : ''));
+    const arrow = node('span', '', external ? '↗' : '→');
     arrow.setAttribute('aria-hidden', 'true');
     link.append(arrow);
-    copy.append(link);
+    actions.append(link);
+    if (project.login) actions.append(node('small', '', project.login));
+    copy.append(actions);
   }
   card.append(copy);
+  if (Array.isArray(project.features) && project.features.length) {
+    card.classList.add('featured');
+    const work = node('dl', 'project-features');
+    for (const feature of project.features) {
+      if (!feature?.title || !feature.description) continue;
+      const item = node('div');
+      item.append(node('dt', '', feature.title), node('dd', '', feature.description));
+      work.append(item);
+    }
+    card.append(work);
+  }
+  if (project.plan) {
+    const plan = node('p', 'project-plan');
+    plan.append(node('strong', '', '향후 계획'), project.plan);
+    card.append(plan);
+  }
   return card;
 }
 
@@ -94,19 +119,24 @@ async function loadPortfolio() {
     }
     for (const project of projects) {
       if (typeof project?.title !== 'string' || !project.title.trim()) continue;
-      list.append(projectCard(project));
+      const target = project.category === 'personal' ? personalList : list;
+      target.append(projectCard(project));
       const file = materialUrl(project.file);
       if (file) files.append(pdfResource(project.title + ' 프로젝트 자료', file));
     }
     resources.prepend(files);
-    status.hidden = list.childElementCount > 0;
-    if (!status.hidden) status.textContent = '공개된 프로젝트가 없습니다.';
+    for (const [container, message] of [[list, status], [personalList, personalStatus]]) {
+      message.hidden = container.childElementCount > 0;
+      if (!message.hidden) message.textContent = '공개된 프로젝트가 없습니다.';
+    }
   } catch {
-    status.textContent = '프로젝트 목록을 불러오지 못했습니다. 페이지를 새로고침해 주세요.';
+    for (const message of [status, personalStatus]) {
+      message.textContent = '프로젝트 목록을 불러오지 못했습니다. 페이지를 새로고침해 주세요.';
+    }
   }
 }
 
 loadPortfolio().then(() => {
   // The project cards can shift the sections below them after the browser follows a fragment.
-  document.querySelector('#activities:target, #resume:target')?.scrollIntoView({ behavior: 'instant' });
+  document.querySelector('#personal-projects:target, #activities:target, #resume:target')?.scrollIntoView({ behavior: 'instant' });
 });
