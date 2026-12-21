@@ -8,6 +8,8 @@ export const publicDirectory = fileURLToPath(new URL('../public/', import.meta.u
 export const portfolioAssets = [
   ['home.html', 'index.html', 'text/html; charset=utf-8'],
   ['activities.html', 'activities/index.html', 'text/html; charset=utf-8'],
+  ['favicon.svg', 'favicon.svg', 'image/svg+xml'],
+  ['favicon.png', 'favicon.png', 'image/png'],
   ['portfolio.css', 'portfolio.css', 'text/css; charset=utf-8'],
   ['portfolio.js', 'portfolio.js', 'text/javascript; charset=utf-8'],
   ['portfolio-cover.webp', 'portfolio-cover.webp', 'image/webp'],
