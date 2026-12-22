@@ -21,7 +21,7 @@ export const portfolioAssets = [
   ['projects/aws.webp', 'projects/aws.webp', 'image/webp'],
 ];
 
-for (const [document, pageCount] of [['resume', 5], ['portfolio', 14]]) {
+for (const [document, pageCount] of [['resume', 5], ['portfolio', 16]]) {
   const directory = `documents/${document}`;
   const metadata = `${directory}/pages.json`;
   portfolioAssets.push([metadata, metadata, 'application/json; charset=utf-8']);

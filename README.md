@@ -4,7 +4,8 @@
 
 ## 자료 등록
 
-1. 이력서와 포트폴리오 원본은 로컬에 보관합니다. 공개할 내용만 페이지별 WebP로 변환하고, `public/documents/resume/` 또는 `public/documents/portfolio/`에 이미지와 목차·링크 정보(`pages.json`)를 등록합니다. 쪽수가 바뀌면 `tools/portfolio-assets.mjs`와 홈의 쪽수도 갱신합니다.
+1. 이력서와 포트폴리오 원본은 로컬에 보관합니다. 공개할 내용만 WebP로 변환하고, `public/documents/resume/` 또는 `public/documents/portfolio/`에 이미지와 목차·링크 정보(`pages.json`)를 등록합니다. 이미지 수가 바뀌면 `tools/portfolio-assets.mjs`와 홈의 포트폴리오 쪽수 및 바로가기도 갱신합니다.
+   - 이력서는 목차 순서대로 이어서 표시합니다. 각 항목을 너비 1750px의 이미지 한 장으로 만들고 내용에 맞춰 높이를 조절합니다. 높이가 2477px과 다르면 해당 항목의 `height`에 실제 픽셀 높이를 적습니다. `links[].box`는 각 이미지 안에서의 위치와 크기를 백분율로 지정합니다.
 2. `public/portfolio.json`의 `projects` 배열에 프로젝트를 추가합니다. 관련 쪽은 `./viewer.html?doc=portfolio#page=3`처럼 연결합니다. 개인 프로젝트에는 `"category": "personal"`을 지정합니다. `features`에 구현한 기능별 제목과 설명을, `plan`에 향후 계획을 적을 수 있습니다. 별도 공개할 대외활동 PDF는 `public/materials/`에 넣고 `activities` 배열의 `file`에 등록한 뒤 `public/activities.html`의 활동 소개에 연결합니다.
 3. 변경을 `main`에 커밋합니다. GitHub Actions의 **Publish BM1201 Portfolio** 실행이 완료되면 사이트에서 자료를 확인할 수 있습니다.
 

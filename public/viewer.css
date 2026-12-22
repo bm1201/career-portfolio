@@ -17,7 +17,8 @@ select { padding-inline: .75rem; min-width: 0; width: min(24rem, 45vw); font-siz
 #fit { min-width: 4rem; font-size: .84rem; font-variant-numeric: tabular-nums; }
 #viewport { max-height: calc(100dvh - 9.5rem); overflow: auto; }
 #sheet { margin-inline: auto; position: relative; width: calc(min(100%, 145dvh) * var(--scale, 1)); }
-#sheet.resume { width: calc(min(100%, 880px) * var(--scale, 1)); }
+#sheet.resume { width: calc(min(100%, 880px) * var(--scale, 1)); background: white; }
+#sheet > div { position: relative; }
 #sheet img { display: block; width: 100%; height: auto; pointer-events: none; user-select: none; -webkit-touch-callout: none; }
 #sheet a { position: absolute; }
 #sheet a:hover, #sheet a:focus-visible { outline: 2px solid #225abc; outline-offset: 1px; background: #2465ef0c; border-radius: 2px; }
