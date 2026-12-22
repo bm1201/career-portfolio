@@ -1,13 +1,9 @@
 name: Publish BM1201 Portfolio
 
 on:
+  # Branch-based Pages also publishes documentation-only changes.
   push:
     branches: [main]
-    paths:
-      - 'public/**'
-      - 'tools/**'
-      - 'velog.mjs'
-      - '.github/workflows/velog-pages.yml'
   workflow_dispatch:
     inputs:
       publish_saved_history:
@@ -29,7 +25,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
+      actions: read
       contents: write
+      pages: read
     steps:
       - uses: actions/checkout@v4
         with:
@@ -82,6 +80,32 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ runner.temp }}/velog-site
+
+      - name: Wait for branch-based Pages before publishing the portfolio
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          source=$(gh api "$repo/pages" --jq 'if .build_type == "legacy" then .source.branch else "" end')
+          if [[ "$source" != "$GITHUB_REF_NAME" ]]; then exit 0; fi
+
+          # The managed Pages workflow runs outside our concurrency group.
+          # Wait for registration of this SHA and for earlier main builds to finish.
+          for attempt in {1..60}; do
+            runs=$(gh api "$repo/actions/runs?event=dynamic&branch=$GITHUB_REF_NAME&per_page=100" \
+              --jq '[.workflow_runs[] | select(.path == "dynamic/pages/pages-build-deployment")]')
+            if jq -e 'any(.[]; .head_sha == env.GITHUB_SHA) and all(.[]; .status == "completed")' <<< "$runs" >/dev/null; then
+              echo "Branch-based Pages has finished for $GITHUB_SHA."
+              exit 0
+            fi
+            echo "Waiting for branch-based Pages ($attempt/60)..."
+            sleep 5
+          done
+          echo "::error::Branch-based Pages did not finish. Check Settings > Pages > Source and select GitHub Actions."
+          exit 1
 
   deploy:
     needs: build
